@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="it" class="ct-wheel-open">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ruota della fortuna</title>
+  <link rel="stylesheet" href="css/ct-wheel.css">
+</head>
+<body>
+  <div id="ctWheelRoot" data-show="1"></div>
+  <canvas class="ct-fx" id="ctFx"></canvas>
+  <div class="ct-wheel-overlay is-on" id="ctWheelOverlay">
+    <div class="ct-wheel-card">
+      <div class="ct-wheel-hero">
+        <h2>Congratulazioni!</h2>
+        <p id="ctWheelIntro">Hai sbloccato un'occasione esclusiva. Gira la ruota: un premio ti aspetta.</p>
+      </div>
+      <div class="ct-wheel-stage">
+        <div class="ct-wheel-frame" aria-hidden="true"></div>
+        <div class="ct-wheel-lights" id="ctWheelLights" aria-hidden="true"></div>
+        <div class="ct-wheel-pointer" aria-hidden="true"></div>
+        <canvas id="ctWheelCanvas" width="1000" height="1000"></canvas>
+        <div class="ct-wheel-shine" aria-hidden="true"></div>
+        <button type="button" class="ct-wheel-hub" id="ctHubBtn">GIRA</button>
+      </div>
+      <button type="button" class="ct-wheel-btn" id="ctSpinBtn">Gira!</button>
+      <div class="ct-wheel-trust">
+        <article><div><strong>100% sicuro</strong><span>I tuoi dati sono al sicuro con noi.</span></div></article>
+        <article><div><strong>Premi esclusivi</strong><span>Solo per giocatori selezionati.</span></div></article>
+        <article><div><strong>Buona fortuna!</strong><span>Gira ora e vinci alla grande!</span></div></article>
+      </div>
+    </div>
+    <div class="ct-win-overlay" id="ctWinOverlay">
+      <div class="ct-win-card">
+        <p>Congratulazioni! Il jackpot è tuo —</p>
+        <strong class="ct-win-prize">€1,500 + 250 Free Spins</strong>
+        <p>Ritira subito il tuo premio!</p>
+        <button class="ct-prize-btn" id="ctPrizeBtn" type="button">Premio registrato</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/ct-wheel.js"></script>
+</body>
+</html>
