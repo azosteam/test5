@@ -9,7 +9,8 @@
 - `lp-pt1/`, `lp-es1/`, `lp-it-es1/` — лендинги PT/ES/IT;
 - `box-pt1/`, `box-es1/`, `box-it1/` — коробки;
 - `sps-adapt/` — страница спасибо и email;
-- `wheel-pt1/`, `wheel-es1/`, `wheel-it1/` — колёса.
+- `wheel-pt1/`, `wheel-es1/` — базовые колёса;
+- `wheel-it1/` — интегрированное оригинальное колесо из `it-landing-main` вместе с локальными `css/ct-wheel.css` и `js/ct-wheel.js`.
 
 ## Загрузка
 
@@ -28,3 +29,5 @@
 Лиды отправляются в Worker:
 
 `https://cpa-funnel-api.033-azosteam.workers.dev`
+
+После вращения итальянское колесо не ведёт на внешний сайт: приз отображается внутри страницы.

@@ -1,30 +1,44 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Special offer</title>
-<style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#14213d;background:#eef5ff}*{box-sizing:border-box}body{margin:0;min-height:100vh}.screen{min-height:100vh;padding:clamp(24px,6vw,70px) 18px}.wrap{max-width:920px;margin:auto}.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.02;margin:0 0 18px}.hero p{font-size:20px;line-height:1.5}.card{background:#fff;border-radius:22px;padding:28px;box-shadow:0 20px 60px #1c376b22}form{display:grid;gap:12px}input{width:100%;padding:15px;border:1px solid #d8e0ec;border-radius:10px;font:inherit}button{font:inherit;cursor:pointer}.primary{padding:15px 20px;border:0;border-radius:10px;background:#1769e8;color:#fff;font-weight:800}.center{text-align:center}.boxes{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:36px 0}.box{width:210px;height:170px;border:0;border-radius:18px;background:linear-gradient(#b87835 0 30%,#81471d 31%);color:#fff;font-weight:800;font-size:20px}.box:before{content:'📦';display:block;font-size:58px}.box.open{background:#ffd258;color:#402b04}.box.open:before{content:'🎁'}.box .discount{display:none}.box.open .discount{display:block;font-size:25px}.box.open .label{display:none}.hidden{display:none}.thanks{display:grid;place-items:center}.wheel-screen{background:radial-gradient(circle at 50% 0,#3b2a88,#120d32 70%);color:#fff;overflow:hidden}.wheel{width:min(82vw,520px);height:min(82vw,520px);margin:28px auto;border-radius:50%;border:18px solid #ff7c1a;background:conic-gradient(#fff0de 0 18deg,#bc52b5 18deg 36deg,#ffd125 36deg 54deg,#53bd57 54deg 72deg,#ff6844 72deg 90deg,#fff0de 90deg 108deg,#bc52b5 108deg 126deg,#ffd125 126deg 144deg,#53bd57 144deg 162deg,#ff6844 162deg 180deg,#fff0de 180deg 198deg,#bc52b5 198deg 216deg,#ffd125 216deg 234deg,#53bd57 234deg 252deg,#ff6844 252deg 270deg,#fff0de 270deg 288deg,#bc52b5 288deg 306deg,#ffd125 306deg 324deg,#53bd57 324deg 342deg,#ff6844 342deg 360deg);transition:transform 6s cubic-bezier(.12,.72,.12,1);box-shadow:0 20px 50px #0008}.wheel.spin{transform:rotate(2160deg)}.result{min-height:30px;margin:14px;font-weight:800;color:#ffe36c}.error{color:#b42318;font-size:14px}.muted{color:#748197;font-size:13px}@media(max-width:700px){.hero{grid-template-columns:1fr}.card{padding:22px}}
-</style></head><body><main id="app"></main><script>
-const WORKER_API='https://cpa-funnel-api.033-azosteam.workers.dev';
-const params=new URLSearchParams(location.search), path=location.pathname.toLowerCase();
-const offerId=params.get('offer_id')||'test_offer1';
-const pathGeo=path.includes('pt')?'pt':path.includes('es')?'es':path.includes('it')?'it':'en';
-const geo=(params.get('geo')||pathGeo).toLowerCase();
-const copy={
-  pt:{lang:'pt',name:'Portugal',title:'Receba uma oferta especial',subtitle:'Preencha o formulário para receber a sua oferta.',yes:'Enviar pedido',box:'Escolha uma caixa',boxText:'Abra uma caixa e descubra o seu bónus.',thanks:'Obrigado pelo seu pedido!',email:'Deixe o email para receber o bónus.',wheel:'Roda da sorte',spin:'Girar a roda',skip:'Continuar sem email',casino:'Continuar para a oferta'},
-  es:{lang:'es',name:'España',title:'Recibe una oferta especial',subtitle:'Completa el formulario para recibir tu oferta.',yes:'Enviar solicitud',box:'Elige una caja',boxText:'Abre una caja y descubre tu bono.',thanks:'¡Gracias por tu solicitud!',email:'Deja tu email para recibir el bono.',wheel:'Ruleta de la suerte',spin:'Girar la ruleta',skip:'Continuar sin email',casino:'Continuar a la oferta'},
-  it:{lang:'it',name:'Italia',title:'Ricevi un’offerta speciale',subtitle:'Compila il modulo per ricevere la tua offerta.',yes:'Invia richiesta',box:'Scegli una scatola',boxText:'Apri una scatola e scopri il tuo bonus.',thanks:'Grazie per la richiesta!',email:'Lascia la tua email per ricevere il bonus.',wheel:'Ruota della fortuna',spin:'Gira la ruota',skip:'Continua senza email',casino:'Continua all’offerta'},
-  en:{lang:'en',name:'International',title:'Get a special offer',subtitle:'Complete the form to receive your offer.',yes:'Send request',box:'Choose a box',boxText:'Open a box and discover your bonus.',thanks:'Thank you for your request!',email:'Leave your email to receive the bonus.',wheel:'Lucky wheel',spin:'Spin the wheel',skip:'Continue without email',casino:'Continue to offer'}
-}[geo]||null;
-const text=copy||{lang:'en',name:'International',title:'Get a special offer',subtitle:'Complete the form to receive your offer.',yes:'Send request',box:'Choose a box',boxText:'Open a box and discover your bonus.',thanks:'Thank you for your request!',email:'Leave your email to receive the bonus.',wheel:'Lucky wheel',spin:'Spin the wheel',skip:'Continue without email',casino:'Continue to offer'};
-const app=document.querySelector('#app');let current='lp',email='';
-function url(screen){const q=new URLSearchParams({screen,geo,offer_id:offerId});return location.pathname+'?'+q}
-function form(source){return `<form data-source="${source}"><input name="name" placeholder="Name" autocomplete="name" required><input name="phone" placeholder="Phone" autocomplete="tel" required><button class="primary">${text.yes}</button><div class="error" aria-live="polite"></div></form>`}
-function renderLP(){current='lp';document.documentElement.lang=text.lang;app.innerHTML=`<section class="screen"><div class="wrap hero"><div><h1>${text.title}</h1><p>${text.subtitle}</p><p class="muted">Offer: ${escapeHtml(offerId)} · ${text.name}</p></div><div class="card"><h2>${text.yes}</h2>${form('landing')}</div></div></section>`;bindForms();trapExit('box')}
-function renderBox(){current='box';document.documentElement.lang=text.lang;app.innerHTML=`<section class="screen"><div class="wrap center"><h1>${text.box}</h1><p>${text.boxText}</p><div class="boxes">${[0,1,2].map(()=>'<button class="box"><span class="label">Open</span><span class="discount">Bonus 50%</span></button>').join('')}</div><div id="order" class="card hidden"><h2>${text.yes}</h2>${form('box')}</div></div></section>`;let opened=false;document.querySelectorAll('.box').forEach((b,i,a)=>b.onclick=()=>{if(opened)return;opened=true;b.classList.add('open');a.forEach((x,j)=>{if(j!==i){x.classList.add('open');x.querySelector('.discount').textContent=j%2?'Bonus 15%':'Bonus 0%'}});document.querySelector('#order').classList.remove('hidden')});bindForms();trapExit('lp')}
-function renderThanks(){current='sps';document.documentElement.lang=text.lang;app.innerHTML=`<section class="screen thanks"><div class="card center"><h1>${text.thanks}</h1><p>${text.email}</p><form id="emailForm"><input type="email" name="email" placeholder="Email" required><button class="primary">${text.spin}</button></form><button id="skip" class="primary" style="margin-top:12px">${text.skip}</button></div></section>`;document.querySelector('#emailForm').onsubmit=e=>{e.preventDefault();email=e.target.email.value;go('wheel')};document.querySelector('#skip').onclick=()=>go('wheel')}
-function renderWheel(){current='wheel';document.documentElement.lang=text.lang;app.innerHTML=`<section class="screen wheel-screen"><div class="wrap center"><h1>${text.wheel}</h1><div class="wheel" id="wheel"></div><button class="primary" id="spin">${text.spin}</button><div class="result" id="result"></div></div></section>`;document.querySelector('#spin').onclick=()=>{const b=document.querySelector('#spin'),w=document.querySelector('#wheel'),r=document.querySelector('#result');b.disabled=true;w.classList.add('spin');r.textContent='…';setTimeout(()=>{r.textContent='Bonus received!';b.textContent=text.casino;b.disabled=false;b.onclick=()=>location.href='https://www.amazon.com/'},6200)}}
-function go(screen){history.pushState({},'',url(screen));screen==='box'?renderBox():screen==='sps'?renderThanks():screen==='wheel'?renderWheel():renderLP()}
-function bindForms(){document.querySelectorAll('form[data-source]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),err=f.querySelector('.error');b.disabled=true;err.textContent='';const data=Object.fromEntries(new FormData(f).entries());try{const r=await fetch(`${WORKER_API}/api/lead`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,offer_id:offerId,geo:geo,source:f.dataset.source})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw Error(j.error||'Request failed');go('sps')}catch(x){err.textContent=x.message;b.disabled=false}})}
-function trapExit(target){history.pushState({},'',location.href);addEventListener('popstate',()=>go(target),{once:true});if(current==='lp')addEventListener('mouseleave',e=>{if(e.clientY<=0)go('box')},{once:true})}
-function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]))}
-const screen=params.get('screen')||(path.includes('box')?'box':path.includes('sps')?'sps':path.includes('wheel')?'wheel':'lp');screen==='box'?renderBox():screen==='sps'?renderThanks():screen==='wheel'?renderWheel():renderLP();
-</script></body></html>
+<html lang="it" class="ct-wheel-open">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ruota della fortuna</title>
+  <link rel="stylesheet" href="css/ct-wheel.css">
+</head>
+<body>
+  <div id="ctWheelRoot" data-show="1"></div>
+  <canvas class="ct-fx" id="ctFx"></canvas>
+  <div class="ct-wheel-overlay is-on" id="ctWheelOverlay">
+    <div class="ct-wheel-card">
+      <div class="ct-wheel-hero">
+        <h2>Congratulazioni!</h2>
+        <p id="ctWheelIntro">Hai sbloccato un'occasione esclusiva. Gira la ruota: un premio ti aspetta.</p>
+      </div>
+      <div class="ct-wheel-stage">
+        <div class="ct-wheel-frame" aria-hidden="true"></div>
+        <div class="ct-wheel-lights" id="ctWheelLights" aria-hidden="true"></div>
+        <div class="ct-wheel-pointer" aria-hidden="true"></div>
+        <canvas id="ctWheelCanvas" width="1000" height="1000"></canvas>
+        <div class="ct-wheel-shine" aria-hidden="true"></div>
+        <button type="button" class="ct-wheel-hub" id="ctHubBtn">GIRA</button>
+      </div>
+      <button type="button" class="ct-wheel-btn" id="ctSpinBtn">Gira!</button>
+      <div class="ct-wheel-trust">
+        <article><div><strong>100% sicuro</strong><span>I tuoi dati sono al sicuro con noi.</span></div></article>
+        <article><div><strong>Premi esclusivi</strong><span>Solo per giocatori selezionati.</span></div></article>
+        <article><div><strong>Buona fortuna!</strong><span>Gira ora e vinci alla grande!</span></div></article>
+      </div>
+    </div>
+    <div class="ct-win-overlay" id="ctWinOverlay">
+      <div class="ct-win-card">
+        <p>Congratulazioni! Il jackpot è tuo —</p>
+        <strong class="ct-win-prize">€1,500 + 250 Free Spins</strong>
+        <p>Ritira subito il tuo premio!</p>
+        <button class="ct-prize-btn" id="ctPrizeBtn" type="button">Premio registrato</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/ct-wheel.js"></script>
+</body>
+</html>
